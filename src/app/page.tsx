@@ -1,65 +1,158 @@
-import Image from "next/image";
+import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ProductCard from "@/components/ProductCard";
+import { products } from "@/data/products";
+
+const categories = [
+  {
+    name: "Kuruyemiş",
+    slug: "kuruyemis",
+    image:
+      "https://images.unsplash.com/photo-1542990253-a781e04c0082?w=600&q=85",
+  },
+  {
+    name: "Kuru Meyveler",
+    slug: "kuru-meyveler",
+    image:
+      "https://images.unsplash.com/photo-1587334207639-d966843f9014?w=600&q=85",
+  },
+  {
+    name: "Leblebi",
+    slug: "leblebi",
+    image:
+      "https://images.unsplash.com/photo-1515670112266-c6d33ec59d6b?w=600&q=85",
+  },
+  {
+    name: "Premium Seçki",
+    slug: "premium",
+    image:
+      "https://images.unsplash.com/photo-1772986754479-adf55e99d3c8?w=600&q=85",
+  },
+];
+
+const trustItems = [
+  { title: "Premium Kalite", desc: "Özenle seçilmiş en taze ürünler" },
+  { title: "Hızlı Teslimat", desc: "950₺ üzeri kargo ücretsiz" },
+  { title: "Güvenli Alışveriş", desc: "WhatsApp üzerinden güvenli sipariş" },
+  { title: "CarrefourSA", desc: "Seçili mağazalarımızda da bulabilirsiniz" },
+];
 
 export default function Home() {
+  const featuredProducts = products.filter(
+    (p) => p.badges && p.badges.length > 0
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div style={{ position: "relative", minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      <div>
+        <Header />
+
+        {/* Brand Header */}
+        <section className="brand-header">
+          <div className="container">
+            <h1 className="brand-title">SAFRAN</h1>
+            <p className="brand-subtitle">Premium Kuruyemiş</p>
+            <div className="brand-line"></div>
+          </div>
+        </section>
+
+        {/* Categories */}
+        <section className="categories-section">
+          <div className="container">
+            <div className="categories-grid">
+              {categories.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/kuruyemis${cat.slug === "kuruyemis" ? "" : `?category=${cat.slug}`}`}
+                  className="category-card"
+                >
+                  <img src={cat.image} alt={cat.name} loading="lazy" />
+                  <div className="category-card-overlay">
+                    <span className="category-card-title">{cat.name}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Featured products */}
+        <section className="products-section">
+          <div className="container">
+            <div className="section-header">
+              <h2 className="section-title">
+                Öne <strong>Çıkanlar</strong>
+              </h2>
+            </div>
+            <div className="products-grid">
+              {featuredProducts.map((product) => (
+                <ProductCard key={product.slug} product={product} />
+              ))}
+            </div>
+            <div style={{ textAlign: "center", marginTop: "40px" }}>
+              <Link
+                href="/kuruyemis"
+                style={{
+                  display: "inline-flex",
+                  background: "var(--primary)",
+                  color: "white",
+                  padding: "14px 32px",
+                  borderRadius: "2px",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                }}
+              >
+                Tüm Ürünleri Gör
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Trust badges */}
+        <section className="trust-section">
+          <div className="container">
+            <div className="trust-grid">
+              {trustItems.map((item) => (
+                <div key={item.title} className="trust-item">
+                  <div className="trust-item-title">{item.title}</div>
+                  <div className="trust-item-desc">{item.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CarrefourSA mention */}
+        <section className="carrefour-banner">
+          <div className="container">
+            <div className="carrefour-badge">
+              <div className="carrefour-badge-text">
+                Safran ürünlerini <strong>CarrefourSA</strong> seçili mağazalarımızda da bulabilirsiniz.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SEO content */}
+        <section className="seo-content">
+          <div className="container">
+            <h2>Safran Premium Kuruyemiş</h2>
+            <p>
+              Safran olarak, doğanın en değerli armağanlarını sofralarınıza taşıyoruz. Her bir ürünümüz, özenle seçilmiş ve tazeliğini koruyacak şekilde paketlenmiştir. CarrefourSA seçili tezgahlarımızda da bulabileceğiniz ürünlerimiz, kalite ve lezzetten ödün vermeyenler için özel olarak hazırlanmıştır.
+            </p>
+            <h3>Kuruyemişlerin Besin Değerleri</h3>
+            <ul>
+              <li><strong>Kalp Sağlığını Destekler:</strong> Kuruyemişler, içerdikleri sağlıklı yağ asitleri sayesinde kalp sağlığınızı korumaya yardımcı olur.</li>
+              <li><strong>Tokluk Hissi Sağlar:</strong> Yüksek lif ve protein içeriğiyle uzun süre tok kalmanıza destek olur.</li>
+              <li><strong>Antioksidan Gücü:</strong> Özellikle badem, ceviz ve fındıkta bulunan E vitamini güçlü bir antioksidandır.</li>
+              <li><strong>Metabolizmayı Hızlandırır:</strong> İçerdikleri B grubu vitaminleri ve minerallerle metabolizmanın düzenli çalışmasına katkıda bulunur.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <Footer />
     </div>
   );
 }
